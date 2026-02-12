@@ -1,0 +1,5 @@
+# Ignore .env files but allow helm chart templates
+.env
+PROJECT.md
+ROADMAP.md
+!helm-charts/*/files/.env
