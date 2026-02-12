@@ -1,0 +1,42 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "sample-frontend.fullname" . }}
+  labels:
+    app: {{ include "sample-frontend.name" . }}
+spec:
+  replicas: {{ .Values.replicaCount }} 
+  selector:
+    matchLabels:
+      app: {{ include "sample-frontend.name" . }}
+  template: 
+    metadata:
+      labels:
+        app: {{ include "sample-frontend.name" . }}
+    spec: 
+      containers: 
+      - name: frontend 
+        image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}" 
+        imagePullPolicy: {{ .Values.image.pullPolicy }} 
+        ports:
+        - containerPort: 3000 
+        volumeMounts:
+        - name: nginx-config
+          mountPath: /etc/nginx/nginx.conf
+          subPath: nginx.conf
+        - name: app-config
+          mountPath: /usr/share/nginx/html/config.js
+          subPath: config.js
+        resources:
+          {{- toYaml .Values.resources | nindent 10 }}
+        livenessProbe:
+          {{- toYaml .Values.livenessProbe | nindent 10 }}
+        readinessProbe:
+          {{- toYaml .Values.readinessProbe | nindent 10 }}
+      volumes:
+      - name: nginx-config
+        configMap:
+          name: {{ include "sample-frontend.fullname" . }}-nginx
+      - name: app-config
+        configMap:
+          name: {{ include "sample-frontend.fullname" . }}-appconfig

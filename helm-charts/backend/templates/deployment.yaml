@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "sample-backend.fullname" . }}
+  labels:
+    app: {{ include "sample-backend.name" . }}
+spec:
+  replicas: {{ .Values.replicaCount }} 
+  selector:
+    matchLabels:
+      app: {{ include "sample-backend.name" . }}
+  template: 
+    metadata:
+      labels:
+        app: {{ include "sample-backend.name" . }}
+    spec: 
+      containers: 
+      - name: backend 
+        image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}" 
+        imagePullPolicy: {{ .Values.image.pullPolicy }} 
+        ports:
+        - containerPort: 8080 
+        env: 
+        {{- range $key, $value := .Values.env }}
+        - name: {{ $key }}
+          value: {{ $value | quote }}
+        {{- end }}
+        resources:
+          {{- toYaml .Values.resources | nindent 10 }}
+        livenessProbe: 
+          {{- toYaml .Values.livenessProbe | nindent 10 }}
+        readinessProbe: 
+          {{- toYaml .Values.readinessProbe | nindent 10 }}

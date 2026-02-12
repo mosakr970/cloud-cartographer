@@ -41,9 +41,9 @@ func (user *User) HashPassword() error {
 
 func (user *User) UserExists(dbConn *sql.DB) bool {
 	rows, err := dbConn.Query(GetUserByEmailQuery, user.Email)
-	if err != nil || !rows.Next() {
+	if err != nil {
 		return false
 	}
-
-	return true
+	defer rows.Close()
+	return rows.Next()
 }

@@ -38,7 +38,7 @@ func CreateUser(c *fiber.Ctx, dbConn *sql.DB) error {
 	}
 
 	user.HashPassword()
-	_, err := dbConn.Query(db.CreateUserQuery, user.Name, user.Password, user.Email)
+	_, err := dbConn.Exec(db.CreateUserQuery, user.Name, user.Password, user.Email)
 	if err != nil {
 		return err
 	}

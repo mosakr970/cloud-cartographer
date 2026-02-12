@@ -1,5 +1,4 @@
 # Ignore .env files but allow helm chart templates
 .env
-PROJECT.md
-ROADMAP.md
+ignore/
 !helm-charts/*/files/.env
