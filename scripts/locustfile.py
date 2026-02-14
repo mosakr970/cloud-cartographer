@@ -2,19 +2,25 @@
 Load testing script for the Sample Application.
 Simulates realistic user behavior: register, login, check session, logout.
 
-Usage:
-  pip install locust
-  # Port-forward backend first:
-  kubectl port-forward svc/backend-test-sample-backend -n test 8080:8080
+Recommended Usage (via wrapper script):
+  # Install dependencies
+  python3 -m venv .venv
+  .venv/bin/pip install locust
 
-  # Warm load (100 users)
-  locust -f scripts/locustfile.py --host=http://localhost:8080 --headless -u 100 -r 10 -t 5m
+  # Run automated tests (handles tunnel automatically)
+  ./scripts/test.sh                # Default: 1000 users, 10m, ramp 50/sec
+  ./scripts/test.sh 500            # 500 users, 10m
+  ./scripts/test.sh 1000 15m       # 1000 users, 15 minutes
+  ./scripts/test.sh 300 5m 30      # 300 users, 5 min, ramp 30/sec
 
-  # Normal load (300 users)
-  locust -f scripts/locustfile.py --host=http://localhost:8080 --headless -u 300 -r 30 -t 10m
+Manual Usage (advanced):
+  # Set up SSH tunnel manually
+  NODEPORT=$(kubectl get svc backend-test-sample-backend -n test -o jsonpath='{.spec.ports[0].nodePort}')
+  SSH_PORT=$(docker ps --filter name=minikube --format "{{.Ports}}" | grep -oP '127.0.0.1:\K\d+(?=->22)' | head -1)
+  ssh -L 8080:localhost:$NODEPORT docker@127.0.0.1 -p $SSH_PORT -i $(minikube ssh-key) -N &
 
-  # Peak load (1000 users)
-  locust -f scripts/locustfile.py --host=http://localhost:8080 --headless -u 1000 -r 50 -t 15m
+  # Run locust directly
+  .venv/bin/locust -f scripts/locustfile.py --host=http://localhost:8080 --headless -u 1000 -r 50 -t 10m
 """
 from locust import HttpUser, task, between
 import random

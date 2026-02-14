@@ -43,12 +43,7 @@ Before running the setup script, ensure you have:
 - Helm 3 installed
 - Docker installed
 
-### Automated Setup (Recommended)
-
-**Start Minikube** (if not already running):
-```bash
-minikube start --cpus=6 --memory=8192 --disk-size=40g --driver=docker
-```
+### Automated Setup
 
 **Run the automated setup script:**
 ```bash
@@ -66,11 +61,27 @@ This script will:
 - Deploy ArgoCD
 - Provide next steps and access instructions
 
-**Cleanup all deployments:**
+### Load Testing
+
+**Run automated load tests with the wrapper script:**
 ```bash
-./cleanup.sh
+# Default: 1000 users, 10 minutes, ramp 50/sec
+./scripts/test.sh
+
+# Custom parameters: [users] [duration] [ramp_rate]
+./scripts/test.sh 500           # 500 users
+./scripts/test.sh 1000 15m      # 1000 users, 15 minutes
+./scripts/test.sh 300 5m 30     # 300 users, 5 min, ramp 30/sec
 ```
 
-### Manual Setup
+The script automatically:
+- Discovers dynamic ports (NodePort, SSH port)
+- Sets up SSH tunnel to Minikube
+- Runs Locust load test
+- Cleans up tunnel on exit
 
-See [ROADMAP.md](ROADMAP.md) for the full step-by-step guide starting from Phase 0.
+**Requirements:**
+```bash
+python3 -m venv .venv
+.venv/bin/pip install locust
+```

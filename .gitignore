@@ -1,4 +1,7 @@
 # Ignore .env files but allow helm chart templates
 .env
 ignore/
+__pycache__/
+*.pyc
+.venv/
 !helm-charts/*/files/.env
