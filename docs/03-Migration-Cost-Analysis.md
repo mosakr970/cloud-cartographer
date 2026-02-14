@@ -242,7 +242,3 @@ Pricing was captured as of the project start date. Cloud pricing changes frequen
 - **Cloud SQL**: [cloud.google.com/sql/pricing](https://cloud.google.com/sql/pricing)
 - **Cloud NAT**: [cloud.google.com/nat/pricing](https://cloud.google.com/nat/pricing)
 - **Persistent Disk**: [cloud.google.com/compute/disks-image-pricing](https://cloud.google.com/compute/disks-image-pricing)
-
----
-
-*This analysis is part of the Cloud Cartographer project. For infrastructure architecture details, see [01-Infrastructure Analysis Report](01-infrastructure-analysis-report.md). For provider feature comparison and free tier analysis, see [02-Cloud Provider Comparison](02-Cloud-Provider-Comparison.md). For risk assessment, see [04-Risk Assessment & Management Plan](04-Risk-Assessment-Management-Plan.md).*

@@ -8,19 +8,19 @@ Quick answers to each review question, written the way I'd explain it in person.
 
 ### Q1: Infrastructure Analysis Report exists
 
-Yes. See [01-Infrastructure Analysis Report](01-infrastructure-analysis-report.md). It covers the full local setup, load testing results, resource utilization, dependency maps, security requirements, bug fixes, and cloud migration sizing.
+Yes. See [01-Infrastructure Analysis Report](docs/01-infrastructure-analysis-report.md). It covers the full local setup, load testing results, resource utilization, dependency maps, security requirements, bug fixes, and cloud migration sizing.
 
 ### Q2: Cloud Provider Comparison Document exists
 
-Yes. See [02-Cloud Provider Comparison](02-Cloud-Provider-Comparison.md). It compares AWS and GCP across services, free tiers, pricing models, and hidden costs for our specific project.
+Yes. See [02-Cloud Provider Comparison](docs/02-Cloud-Provider-Comparison.md). It compares AWS and GCP across services, free tiers, pricing models, and hidden costs for our specific project.
 
 ### Q3: Migration Cost Analysis exists
 
-Yes. See [03-Migration Cost Analysis](03-Migration-Cost-Analysis.md). Full cost breakdown for both providers, both environments, with pricing from official calculators.
+Yes. See [03-Migration Cost Analysis](docs/03-Migration-Cost-Analysis.md). Full cost breakdown for both providers, both environments, with pricing from official calculators.
 
 ### Q4: Risk Assessment & Management Plan exists
 
-Yes. See [04-Risk Assessment & Management Plan](04-Risk-Assessment-Management-Plan.md). Covers budget alerts, resource optimization, risk mitigation, and tagging strategy.
+Yes. See [04-Risk Assessment & Management Plan](docs/04-Risk-Assessment-Management-Plan.md). Covers budget alerts, resource optimization, risk mitigation, and tagging strategy.
 
 ---
 
