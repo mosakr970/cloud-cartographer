@@ -6,23 +6,26 @@ Cloud cost analysis and migration planning for a sample application (Go/Fiber + 
 
 ```
 ├── docs/                    # Deliverable documentation
-│   ├── 00-scope.md
-│   ├── 01-performance-baseline.md
-│   ├── 02-dependency-map.md
-│   ├── 03-cloud-architecture.md
-│   ├── 04-cost-analysis.md
-│   ├── 05-pricing-models.md
-│   └── 06-final-recommendation.md
-├── diagrams/                # Architecture diagrams (Excalidraw)
-├── helm-charts/             # Helm charts for sample app
-│   ├── backend/
-│   └── frontend/
-├── sample-app-main/         # Given sample application
-│   ├── backend/             # Go 1.24 + Fiber v2
-│   └── frontend/            # React 19 + Nginx
-├── scripts/                 # Load testing (Locust)
-├── PROJECT.md               # Project requirements
-└── ROADMAP.md               # Full detailed roadmap
+│   ├── 01-infrastructure-analysis-report.md
+│   ├── 02-Cloud-Provider-Comparison.md
+│   ├── 03-Migration-Cost-Analysis.md
+│   ├── 04-Risk-Assessment-Management-Plan.md
+│   └── data
+│       ├── Estimate-aws.csv
+│       ├── Estimate-google-production.csv
+│       └── Estimate-google-test.csv
+├── helm-charts             # Helm charts for sample app
+│   ├── backend
+│   └── frontend
+├── sample-app-main         # Given sample application
+│   ├── backend             # Go 1.24 + Fiber v2
+│   └── frontend            # React 19 + Nginx
+├── scripts                 # Load testing (Locust)
+│   ├── locustfile.py
+│   └── test.sh
+├── README.md
+├── Review-Answers.md
+└── setup.sh
 ```
 
 ## Approach
